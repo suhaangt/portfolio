@@ -12,25 +12,29 @@
 <style>
 :root{
   --bg:#05070C;
-  --glass:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
-  --glass-strong:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));
-  --line:rgba(255,255,255,.14);
-  --line-bright:rgba(255,255,255,.26);
+  --glass:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+  --glass-strong:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+  --line:rgba(255,255,255,.16);
+  --line-bright:rgba(255,255,255,.28);
   --text:#F8FAFC;
   --muted:#A5B4C6;
   --accent:#22D3EE;
-  --accent-2:#38BDF8;
-  --blur:blur(22px) saturate(165%);
-  --shadow:0 18px 44px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(255,255,255,.04);
+  --blur:blur(22px) saturate(180%);
+  --shadow:0 18px 44px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.26), inset 0 -1px 0 rgba(255,255,255,.05);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:124px}
-body{
+html{
   background:var(--bg);
+  scroll-behavior:smooth;
+  scroll-padding-top:120px;
+}
+body{
+  position:relative;
+  background:transparent;
   color:var(--text);
   font:400 16px/1.6 Inter,system-ui,-apple-system,sans-serif;
   -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
+  overflow-x:clip;
   min-height:100vh;
 }
 a{color:inherit;text-decoration:none}
@@ -40,25 +44,25 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   outline-offset:3px;
 }
 
-/* Ambient liquid light orbs behind the frosted glass */
+/* Ambient liquid light behind the glass */
 .ambient{
   position:fixed;
   inset:0;
   z-index:-1;
   overflow:hidden;
   pointer-events:none;
-  background:radial-gradient(circle at 50% 0%,rgba(34,211,238,.12),transparent 52%),var(--bg);
+  background:radial-gradient(circle at 50% 0%,rgba(34,211,238,.14),transparent 54%),var(--bg);
 }
 .orb{
   position:absolute;
   border-radius:50%;
   filter:blur(90px);
-  opacity:.42;
+  opacity:.45;
   animation:drift 16s ease-in-out infinite alternate;
 }
 .orb.one{width:380px;height:380px;top:-90px;left:-80px;background:#06B6D4}
 .orb.two{width:420px;height:420px;top:34%;right:-120px;background:#2563EB;animation-delay:-5s}
-.orb.three{width:360px;height:360px;bottom:-110px;left:18%;background:#7C3AED;opacity:.28;animation-delay:-10s}
+.orb.three{width:360px;height:360px;bottom:-110px;left:18%;background:#7C3AED;opacity:.32;animation-delay:-10s}
 @keyframes drift{
   0%{transform:translate(0,0) scale(1)}
   100%{transform:translate(28px,-24px) scale(1.08)}
@@ -82,7 +86,7 @@ nav.glass-nav{
   justify-content:space-between;
   padding:10px 16px;
   border-radius:20px;
-  background:rgba(14,19,28,.58);
+  background:rgba(14,20,30,.52);
   background-image:var(--glass);
   backdrop-filter:var(--blur);
   -webkit-backdrop-filter:var(--blur);
@@ -104,29 +108,30 @@ nav.glass-nav{
   min-height:48px;
   padding:0 22px;
   border-radius:14px;
-  background:var(--glass);
+  background:rgba(255,255,255,.06);
+  background-image:var(--glass);
   backdrop-filter:var(--blur);
   -webkit-backdrop-filter:var(--blur);
   border:1px solid var(--line);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22), 0 8px 20px rgba(0,0,0,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 8px 20px rgba(0,0,0,.28);
   font-weight:600;
   font-size:15px;
   transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;
 }
 .btn:hover{
   transform:translateY(-2px);
-  border-color:rgba(34,211,238,.65);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.32), 0 10px 26px rgba(34,211,238,.18);
+  border-color:rgba(34,211,238,.7);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 10px 26px rgba(34,211,238,.2);
 }
 .btn.primary{
   background:linear-gradient(135deg,rgba(103,232,249,.95),rgba(34,211,238,.88));
-  border-color:rgba(255,255,255,.45);
+  border-color:rgba(255,255,255,.5);
   color:#031318;
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.75), 0 10px 28px rgba(34,211,238,.28);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.8), 0 10px 28px rgba(34,211,238,.3);
 }
 .btn.primary:hover{
   background:linear-gradient(135deg,#A5F3FC,#22D3EE);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.85), 0 14px 32px rgba(34,211,238,.42);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.9), 0 14px 32px rgba(34,211,238,.45);
 }
 nav .btn{min-height:38px;padding:0 15px;font-size:14px;border-radius:12px}
 
@@ -138,10 +143,8 @@ h1{
   font-weight:800;
   max-width:14ch;
   margin-inline:auto;
-  background:linear-gradient(180deg,#FFFFFF 35%,#CBE8F6 100%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
+  color:#FFFFFF;
+  text-shadow:0 6px 32px rgba(34,211,238,.18);
 }
 .sub{color:var(--muted);max-width:46ch;margin:20px auto 32px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
@@ -149,11 +152,12 @@ h1{
 /* Liquid Glass Editing-Timeline Strip */
 .timeline{position:relative;display:flex;gap:6px;height:38px;margin-top:56px}
 .timeline i{
-  background:var(--glass);
+  background:rgba(255,255,255,.05);
+  background-image:var(--glass);
   backdrop-filter:var(--blur);
   -webkit-backdrop-filter:var(--blur);
   border:1px solid var(--line);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24);
   border-radius:8px;
 }
 .timeline::after{
@@ -175,7 +179,7 @@ h2{font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:-.03em;line-height:1.2;marg
 /* Liquid Glass Cards */
 .card{
   position:relative;
-  background:rgba(16,22,34,.45);
+  background:rgba(16,22,34,.42);
   background-image:var(--glass);
   backdrop-filter:var(--blur);
   -webkit-backdrop-filter:var(--blur);
@@ -189,14 +193,405 @@ h2{font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:-.03em;line-height:1.2;marg
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(125deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 42%);
+  background:linear-gradient(125deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 44%);
   pointer-events:none;
 }
 .card:hover{
   transform:translateY(-5px);
-  border-color:rgba(34,211,238,.55);
-  box-shadow:0 24px 54px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.30), 0 0 28px rgba(34,211,238,.12);
+  border-color:rgba(34,211,238,.6);
+  box-shadow:0 24px 54px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.32), 0 0 28px rgba(34,211,238,.14);
 }
 
 .work{padding:12px;width:100%;max-width:340px;margin-inline:auto}
-.frame{aspect-ratio:9/16;background:#000;border-radius:14px;overflow:hidden;border:1px solid rgba
+.frame{aspect-ratio:9/16;background:#000;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
+.frame iframe{display:block;width:100%;height:100%;border:0}
+.work h3{font-size:17px;margin:14px 6px 2px}
+.work p{color:var(--muted);font-size:14px;margin:0 6px 6px}
+
+.price{display:flex;flex-direction:column;padding:28px 24px}
+.price.popular{
+  border-color:rgba(34,211,238,.6);
+  background-image:linear-gradient(145deg,rgba(34,211,238,.16),rgba(255,255,255,.04));
+}
+.badge{
+  align-self:flex-start;
+  background:linear-gradient(135deg,#67E8F9,#22D3EE);
+  color:#031318;
+  font-size:12px;
+  font-weight:700;
+  border-radius:99px;
+  padding:3px 11px;
+  margin-bottom:12px;
+  box-shadow:0 4px 14px rgba(34,211,238,.35);
+}
+.amount{font-size:clamp(1.7rem,3.2vw,2.2rem);line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:8px 0 16px}
+.price ul{list-style:none;color:var(--muted);margin-bottom:24px;flex:1}
+.price li{padding:9px 0;border-top:1px solid rgba(255,255,255,.10)}
+
+footer{
+  text-align:center;
+  padding:72px 0 calc(36px + env(safe-area-inset-bottom));
+  margin-top:24px;
+  border-top:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(0,0,0,.4));
+}
+footer .lead{max-width:44ch;margin:8px auto 28px}
+.small{color:var(--muted);font-size:13px;margin-top:52px}
+
+/* Liquid Glass Custom Quote Modal */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  background:rgba(3,6,12,.72);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .22s ease;
+}
+.modal-backdrop.open{opacity:1;pointer-events:auto}
+.modal{
+  position:relative;
+  width:min(480px,100%);
+  max-height:90dvh;
+  overflow-y:auto;
+  padding:26px 22px 22px;
+  border-radius:24px;
+  background:rgba(14,20,32,.78);
+  background-image:var(--glass-strong);
+  backdrop-filter:blur(28px) saturate(180%);
+  -webkit-backdrop-filter:blur(28px) saturate(180%);
+  border:1px solid var(--line-bright);
+  box-shadow:0 28px 70px rgba(0,0,0,.68), inset 0 1px 0 rgba(255,255,255,.3);
+  transform:translateY(14px) scale(.97);
+  transition:transform .22s ease;
+}
+.modal-backdrop.open .modal{transform:translateY(0) scale(1)}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.modal-head h3{font-size:1.35rem;letter-spacing:-.02em}
+.modal-head p{color:var(--muted);font-size:14px;margin-top:2px}
+.close-btn{
+  width:36px;height:36px;flex:0 0 36px;
+  border-radius:12px;
+  background:rgba(255,255,255,.08);
+  border:1px solid var(--line);
+  font-size:20px;line-height:1;
+  display:grid;place-items:center;
+  transition:background .2s,border-color .2s;
+}
+.close-btn:hover{background:rgba(255,255,255,.16);border-color:var(--accent)}
+
+.field{margin-bottom:14px;text-align:left}
+.field label{display:block;font-size:13px;font-weight:600;color:#CBD5E1;margin-bottom:6px}
+.field input,.field select,.field textarea{
+  width:100%;
+  padding:11px 13px;
+  border-radius:12px;
+  background:rgba(255,255,255,.07);
+  border:1px solid var(--line);
+  color:var(--text);
+  font:inherit;
+  font-size:15px;
+  transition:border-color .2s,background .2s;
+}
+.field select option{background:#0D131F;color:#F8FAFC}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;
+  border-color:var(--accent);
+  background:rgba(255,255,255,.11);
+}
+.field textarea{min-height:84px;resize:vertical}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal-actions{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.modal-actions .btn{width:100%}
+
+@media(min-width:700px){
+  html{scroll-padding-top:96px}
+  .links{order:0;width:auto;margin-top:0}
+  .grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:460px){
+  .field-row{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .orb{animation:none}
+  *{transition:none!important}
+  .card:hover,.btn:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ambient" aria-hidden="true">
+  <span class="orb one"></span>
+  <span class="orb two"></span>
+  <span class="orb three"></span>
+</div>
+
+<header>
+  <nav class="glass-nav" aria-label="Main">
+    <a class="brand" href="#top">@sn7_edits_</a>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn primary" href="#contact">Book an Edit</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero wrap">
+    <h1>Short-Form Edits Built for Retention.</h1>
+    <p class="sub">Reels, Shorts and cinematic edits for creators and businesses, delivered in 24–48 hours.</p>
+    <div class="actions">
+      <a class="btn primary" href="#work">See My Work</a>
+      <a class="btn" href="https://instagram.com/sn7_edits_" target="_blank" rel="noopener noreferrer">DM on Instagram</a>
+    </div>
+    <div class="timeline" aria-hidden="true">
+      <i style="flex:3"></i><i style="flex:1"></i><i style="flex:2"></i><i style="flex:1"></i><i style="flex:4"></i><i style="flex:2"></i>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="work" class="wrap">
+    <h2>Selected work</h2>
+    <p class="lead">Recent Reels, Shorts and cinematic edits.</p>
+    <div class="grid">
+
+      <article class="card work">
+        <div class="frame">
+          <iframe
+            src="https://www.youtube.com/embed/motgmmHjlS0"
+            title="BMW M5 CS Car Edit"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <h3>BMW M5 CS Car Edit</h3>
+        <p>Speed ramps, transitions and beat sync</p>
+      </article>
+
+      <article class="card work">
+        <div class="frame">
+          <iframe
+            src="https://www.youtube.com/embed/bfYbW_MhQ1A"
+            title="Jupiter ZX Ramp Edit"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <h3>Jupiter ZX Ramp Edit</h3>
+        <p>Velocity cuts and dynamic motion</p>
+      </article>
+
+      <article class="card work">
+        <div class="frame">
+          <iframe
+            src="https://www.youtube.com/embed/7xIDsC4wSK0"
+            title="Solapur Railway Station Edit"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <h3>Solapur Railway Station Edit</h3>
+        <p>Cinematic montage and color grading</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="wrap">
+    <h2>Services and pricing</h2>
+    <p class="lead">Start with one trial Reel, or book a monthly pack.</p>
+    <div class="grid">
+
+      <article class="card price">
+        <h3>Trial Reel</h3>
+        <div class="amount">₹500</div>
+        <ul>
+          <li>1 Reel up to 60s</li>
+          <li>Captions and SFX</li>
+          <li>24–48 hr delivery</li>
+          <li>2 revisions</li>
+        </ul>
+        <a
+          class="btn"
+          href="https://wa.me/917378675955?text=Hi%20Suhaan%2C%20I%27d%20like%20to%20book%20the%20%E2%82%B9500%20Trial%20Reel%20edit.%20I%20have%20my%20clips%20ready%E2%80%94please%20let%20me%20know%20how%20to%20share%20the%20footage%20and%20get%20started."
+          target="_blank"
+          rel="noopener noreferrer">
+          Book a trial
+        </a>
+      </article>
+
+      <article class="card price popular">
+        <span class="badge">Popular</span>
+        <h3>Monthly Creator Pack</h3>
+        <div class="amount">₹4,500</div>
+        <ul>
+          <li>8 Reels per month</li>
+          <li>Consistent style</li>
+          <li>Priority 24-hr turnaround</li>
+        </ul>
+        <a
+          class="btn primary"
+          href="https://wa.me/917378675955?text=Hi%20Suhaan%2C%20I%27m%20interested%20in%20the%20Monthly%20Creator%20Pack%20(8%20Reels%2Fmonth%20for%20%E2%82%B94%2C500).%20Let%27s%20discuss%20my%20editing%20style%20and%20schedule."
+          target="_blank"
+          rel="noopener noreferrer">
+          Book the pack
+        </a>
+      </article>
+
+      <article class="card price">
+        <h3>Custom / Cinematic Edit</h3>
+        <div class="amount">Custom Quote</div>
+        <ul>
+          <li>YouTube videos</li>
+          <li>Promos</li>
+          <li>Event highlights</li>
+        </ul>
+        <button type="button" class="btn" id="openQuoteBtn">Get a quote</button>
+      </article>
+
+    </div>
+  </section>
+</main>
+
+<!-- CONTACT -->
+<footer id="contact">
+  <div class="wrap">
+    <h2>Got raw footage?</h2>
+    <p class="lead">Send it over and I’ll get back to you with a quick quote.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://instagram.com/sn7_edits_" target="_blank" rel="noopener noreferrer">Message on Instagram</a>
+      <a class="btn" href="https://wa.me/917378675955?text=Hi%20Suhaan%2C%20I%20want%20to%20discuss%20a%20video%20editing%20project." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+    </div>
+    <p class="small">© <span id="year">2026</span> Suhaan (@sn7_edits_)</p>
+  </div>
+</footer>
+
+<!-- CUSTOM QUOTE MODAL -->
+<div class="modal-backdrop" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="quoteTitle" aria-hidden="true">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="quoteTitle">Request a Custom Quote</h3>
+        <p>Share quick project details—opens directly in WhatsApp.</p>
+      </div>
+      <button type="button" class="close-btn" id="closeQuoteBtn" aria-label="Close quote form">×</button>
+    </div>
+
+    <form id="quoteForm">
+      <div class="field">
+        <label for="qName">Your Name / Page</label>
+        <input type="text" id="qName" placeholder="e.g. Rohan / @apexmotors" required>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="qType">Project Type</label>
+          <select id="qType">
+            <option value="YouTube Video">YouTube Video</option>
+            <option value="Brand / Business Promo">Brand / Business Promo</option>
+            <option value="Event Highlight">Event Highlight</option>
+            <option value="Cinematic Reel / Short">Cinematic Reel / Short</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="qLength">Final Video Length</label>
+          <select id="qLength">
+            <option value="Under 1 min">Under 1 min</option>
+            <option value="1–5 mins">1–5 mins</option>
+            <option value="5–15 mins">5–15 mins</option>
+            <option value="15+ mins">15+ mins</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="qDeadline">Needed By</label>
+        <select id="qDeadline">
+          <option value="24–48 hours (Urgent)">24–48 hours (Urgent)</option>
+          <option value="Within 3–5 days">Within 3–5 days</option>
+          <option value="Flexible">Flexible</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="qDetails">Project Details (optional)</label>
+        <textarea id="qDetails" placeholder="Style reference, number of clips, music vibe, or budget..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="submit" class="btn primary">Send Quote Request on WhatsApp</button>
+        <a class="btn" href="https://instagram.com/sn7_edits_" target="_blank" rel="noopener noreferrer">Or DM @sn7_edits_ on Instagram</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const modal = document.getElementById('quoteModal');
+  const openBtn = document.getElementById('openQuoteBtn');
+  const closeBtn = document.getElementById('closeQuoteBtn');
+  const form = document.getElementById('quoteForm');
+
+  function openModal() {
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('qName').focus();
+  }
+
+  function closeModal() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  openBtn.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const name = document.getElementById('qName').value.trim();
+    const type = document.getElementById('qType').value;
+    const length = document.getElementById('qLength').value;
+    const deadline = document.getElementById('qDeadline').value;
+    const details = document.getElementById('qDetails').value.trim();
+
+    let msg = "Hi Suhaan, I'd like a custom quote for a video edit.\n\n"
+      + "• Name/Page: " + name + "\n"
+      + "• Project Type: " + type + "\n"
+      + "• Length: " + length + "\n"
+      + "• Timeline: " + deadline;
+    if (details) msg += "\n• Details: " + details;
+
+    const url = "https://wa.me/917378675955?text=" + encodeURIComponent(msg);
+    const popup = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!popup) window.location.href = url;
+    closeModal();
+  });
+</script>
+</body>
+</html>
