@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -15,7 +15,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:120px}
 body{background:var(--bg);color:var(--text);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-a:focus-visible,video:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a:focus-visible,iframe:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .wrap{width:min(1080px,100% - 32px);margin-inline:auto}
 
 /* Navbar: two rows on phones, one row from 700px */
@@ -50,14 +50,14 @@ h2{font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:-.03em;line-height:1.2;marg
 
 .work{padding:10px;width:100%;max-width:340px;margin-inline:auto}
 .frame{aspect-ratio:9/16;background:#000;border-radius:10px;overflow:hidden}
-.frame video,.frame iframe{display:block;width:100%;height:100%;border:0;object-fit:cover}
+.frame iframe{display:block;width:100%;height:100%;border:0}
 .work h3{font-size:17px;margin:14px 6px 0}
 .work p{color:var(--muted);font-size:14px;margin:0 6px 6px}
 
 .price{display:flex;flex-direction:column;padding:28px 24px}
 .price.popular{border-color:var(--accent)}
 .badge{align-self:flex-start;background:var(--accent);color:#041316;font-size:12px;font-weight:600;border-radius:99px;padding:2px 10px;margin-bottom:12px}
-.amount{font-size:2.2rem;font-weight:800;letter-spacing:-.03em;margin:8px 0 16px}
+.amount{font-size:clamp(1.7rem,3.2vw,2.2rem);line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:8px 0 16px}
 .price ul{list-style:none;color:var(--muted);margin-bottom:24px;flex:1}
 .price li{padding:8px 0;border-top:1px solid var(--line)}
 
@@ -98,7 +98,7 @@ footer .lead{max-width:44ch;margin:8px auto 28px}
     <p class="sub">Reels, Shorts and cinematic edits for creators and businesses, delivered in 24–48 hours.</p>
     <div class="actions">
       <a class="btn primary" href="#work">See My Work</a>
-      <a class="btn" href="https://instagram.com/sn7_edits_" target="_blank" rel="noopener">DM on Instagram</a>
+      <a class="btn" href="https://instagram.com/sn7_edits_" target="_blank" rel="noopener noreferrer">DM on Instagram</a>
     </div>
     <div class="timeline" aria-hidden="true">
       <i style="flex:3"></i><i style="flex:1"></i><i style="flex:2"></i><i style="flex:1"></i><i style="flex:4"></i><i style="flex:2"></i>
@@ -106,7 +106,10 @@ footer .lead{max-width:44ch;margin:8px auto 28px}
   </section>
 
   <!-- PORTFOLIO -->
-   <div class="grid">
+  <section id="work" class="wrap">
+    <h2>Selected work</h2>
+    <p class="lead">Recent Reels, Shorts and cinematic edits.</p>
+    <div class="grid">
 
       <article class="card work">
         <div class="frame">
@@ -204,9 +207,8 @@ footer .lead{max-width:44ch;margin:8px auto 28px}
     <h2>Got raw footage?</h2>
     <p class="lead">Send it over and I’ll get back to you with a quick quote.</p>
     <div class="actions">
-      <a class="btn primary" href="https://instagram.com/sn7_edits_" target="_blank" rel="noopener">Message on Instagram</a>
-      <!-- ▼ WHATSAPP: replace 917378675955 with 91 + your 10-digit number (no +, spaces or dashes) -->
-      <a class="btn" href="https://wa.me/917378675955?text=Hi%20Suhaan%2C%20I%20want%20to%20discuss%20video%20editing" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      <a class="btn primary" href="https://instagram.com/sn7_edits_" target="_blank" rel="noopener noreferrer">Message on Instagram</a>
+      <a class="btn" href="https://wa.me/917378675955?text=Hi%20Suhaan%2C%20I%20want%20to%20discuss%20video%20editing" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
     </div>
     <p class="small">© <span id="year">2026</span> Suhaan (@sn7_edits_)</p>
   </div>
@@ -214,11 +216,6 @@ footer .lead{max-width:44ch;margin:8px auto 28px}
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
-  // Play only one video at a time
-  const videos = document.querySelectorAll('video');
-  videos.forEach(v => v.addEventListener('play', () =>
-    videos.forEach(o => { if (o !== v) o.pause(); })
-  ));
 </script>
 </body>
 </html>
